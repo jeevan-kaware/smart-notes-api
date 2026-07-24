@@ -450,21 +450,6 @@ Save as Note
 
 ---
 
-# 📄 PDF Features
-
-The project supports complete PDF processing.
-
-Available Features
-
-- Upload PDF
-- Read PDF Content
-- Extract Text
-- Generate AI Summary
-- Generate AI Titles
-- Download Notes as PDF
-
----
-
 # 🌟 Highlights
 
 - Clean Layered Architecture
