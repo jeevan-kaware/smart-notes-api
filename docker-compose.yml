@@ -1,0 +1,18 @@
+
+services:
+  notepilot-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: notepilot-ai:1.0
+    container_name: notepilot-api
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    restart: unless-stopped
+    volumes:
+      - notepilot-uploads:/app/uploads
+
+volumes:
+  notepilot-uploads:

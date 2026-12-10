@@ -1,6 +1,6 @@
-package com.jeevan.smart_notes_api.security.UserDetails;
+package com.jeevan.smart_notes_api.security.userdetails;
 
-import com.jeevan.smart_notes_api.entity.User;
+import com.jeevan.smart_notes_api.auth.entity.User;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

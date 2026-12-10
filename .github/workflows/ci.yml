@@ -1,0 +1,60 @@
+
+name: NotePilot AI CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Test and Build
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: notepilot_test
+          POSTGRES_USER: testuser
+          POSTGRES_PASSWORD: ci_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U testuser -d notepilot_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/notepilot_test?options=-c%20TimeZone%3DUTC
+      SPRING_DATASOURCE_USERNAME: testuser
+      SPRING_DATASOURCE_PASSWORD: ci_test_password
+      OPENAI_API_KEY: ci-placeholder-key
+      JWT_SECRET: Y2ktdGVzdC1zZWNyZXQtZm9yLXRlc3Rpbmctb25seS0zMg==
+      JWT_EXPIRATION: 3600000
+      SPRING_SECURITY_USERNAME: ci-user
+      SPRING_SECURITY_PASSWORD: ci-test-password
+      SPRING_AI_VECTORSTORE_PGVECTOR_INITIALIZE_SCHEMA: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Make Maven wrapper executable
+        run: chmod +x mvnw
+
+      - name: Run tests and JaCoCo verification
+        run: ./mvnw -Duser.timezone=UTC clean verify
+
+      - name: Build Docker image
+        run: docker build -t notepilot-ai:ci .

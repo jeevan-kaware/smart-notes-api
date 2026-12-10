@@ -1,0 +1,8 @@
+.env
+.git
+.idea
+target
+uploads
+*.log
+Dockerfile.txt
+.dockerignore

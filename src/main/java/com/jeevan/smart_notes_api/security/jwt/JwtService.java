@@ -1,72 +1,82 @@
+
 package com.jeevan.smart_notes_api.security.jwt;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
-import java.util.Base64;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.function.Function;
 
 @Service
 public class JwtService {
 
-    private static final String SECRET_KEY =
-            Base64.getEncoder().encodeToString(
-                    "my-super-secret-key-my-super-secret-key".getBytes()
-            );
+    @Value("${jwt.secret}")
+    private String secret;
 
-    public String generateToken(String email) {
+    @Value("${jwt.expiration:3600000}")
+    private long jwtExpiration;
 
-        Map<String, Object> claims = new HashMap<>();
-
-        return Jwts.builder()
-                .claims()
-                .add(claims)
-                .subject(email)
-                .issuedAt(new Date(System.currentTimeMillis()))
-                .expiration(new Date(System.currentTimeMillis() + 1000L * 60 * 30))
-                .and()
-                .signWith(getKey())
-                .compact();
+    private SecretKey getSigningKey() {
+        byte[] keyBytes = Decoders.BASE64.decode(secret);
+        return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    private SecretKey getKey() {
-         byte[] keyBytes = Decoders.BASE64.decode(SECRET_KEY);
-        return Keys.hmacShaKeyFor(keyBytes);
+    public String generateToken(String username) {
+
+        Date issuedAt = new Date();
+        Date expiration = new Date(
+                issuedAt.getTime() + jwtExpiration
+        );
+
+        return Jwts.builder()
+                .subject(username)
+                .issuedAt(issuedAt)
+                .expiration(expiration)
+                .signWith(getSigningKey())
+                .compact();
     }
 
     public String extractUserName(String token) {
         return extractClaim(token, Claims::getSubject);
     }
 
-    public boolean validateToken(String token, UserDetails userDetails) {
-        final String email = extractUserName(token);
-        return email.equals(userDetails.getUsername()) && !isTokenExpired(token);
+    public Date extractExpiration(String token) {
+        return extractClaim(token, Claims::getExpiration);
     }
 
-    private boolean isTokenExpired(String token) {
-        return extractClaim(token, Claims::getExpiration)
-                .before(new Date());
+
+    public boolean validateToken(
+            String token,
+            UserDetails userDetails) {
+
+        try {
+            String username = extractUserName(token);
+
+            return username.equals(userDetails.getUsername())
+                    && extractExpiration(token).after(new Date());
+
+        } catch (io.jsonwebtoken.JwtException | IllegalArgumentException e) {
+            return false;
+        }
     }
 
-    private <T> T extractClaim(String token,
-                               Function<Claims, T> claimResolver) {
-        Claims claims = extractAllClaims(token);
-        return claimResolver.apply(claims);
-    }
 
-    private Claims extractAllClaims(String token) {
-        return Jwts.parser()
-                .verifyWith(getKey())
+    private <T> T extractClaim(
+            String token,
+            Function<Claims, T> claimsResolver) {
+
+        Claims claims = Jwts.parser()
+                .verifyWith(getSigningKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
+
+        return claimsResolver.apply(claims);
     }
 }
