@@ -13,6 +13,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import java.util.UUID;
 
 @Service
 public class AuthService {
@@ -98,6 +99,54 @@ public class AuthService {
                 accessToken,
                 refreshToken.getToken()
         );
+    }
+
+    public AuthResponse loginWithOAuth(String email, String displayName) {
+
+        String normalizedEmail = email.trim().toLowerCase();
+
+        User user = repository.findByEmail(normalizedEmail)
+                .orElseGet(() -> {
+                    User newUser = new User();
+
+                    String baseUsername = displayName == null
+                            || displayName.isBlank()
+                            ? normalizedEmail.split("@")[0]
+                            : displayName.trim();
+
+                    String username = baseUsername
+                            .replaceAll("[^a-zA-Z0-9_]", "_");
+
+                    if (username.isBlank()) {
+                        username = "user";
+                    }
+
+                    if (repository.existsByUsername(username)) {
+                        username = username + "_" +
+                                UUID.randomUUID().toString().substring(0, 8);
+                    }
+
+                    newUser.setUsername(username);
+                    newUser.setEmail(normalizedEmail);
+
+                    // Random password: OAuth users cannot use this
+                    // random value as a known password.
+                    newUser.setPassword(
+                            passwordEncoder.encode(UUID.randomUUID().toString())
+                    );
+
+                    newUser.setRole("ROLE_USER");
+
+                    return repository.save(newUser);
+                });
+
+        String accessToken = jwtService.generateToken(user.getEmail());
+
+        String refreshToken = refreshTokenService
+                .createRefreshToken(user.getEmail())
+                .getToken();
+
+        return new AuthResponse(accessToken, refreshToken);
     }
 
     public String logout(String refreshToken) {
