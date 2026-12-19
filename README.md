@@ -143,10 +143,12 @@ The backend uses PostgreSQL for persistent data storage and provides API documen
 ### 🧩 8. Knowledge Management
 
 **Knowledge Claims**
+
 - Extract knowledge claims from notes.
 - Retrieve extracted claims.
 
 **Knowledge Conflicts**
+
 - Detect conflicts between knowledge in notes.
 - Retrieve detected conflicts.
 - Review conflicts.
@@ -196,7 +198,7 @@ The backend uses PostgreSQL for persistent data storage and provides API documen
 
 ## 🏗️ System Architecture
 
-Smart Notes API follows a layered backend architecture.
+Smart Notes API follows a layered, feature-oriented backend architecture.
 
 ```mermaid
 flowchart TD
@@ -466,51 +468,197 @@ erDiagram
 
 ## 📂 Project Structure
 
-The project follows a layered and feature-oriented backend organization.
+The project follows a layered and feature-oriented backend architecture. Each feature module keeps its related controllers, DTOs, entities, repositories and services together.
 
 ```text
 smart-notes-api/
 │
+├── .github/
+│   └── workflows/
+│
+├── .mvn/
+│   └── wrapper/
+│
+├── Screenshots/
+│
 ├── src/
 │   ├── main/
 │   │   ├── java/
-│   │   │   └── .../
-│   │   │       ├── config/
-│   │   │       ├── auth/
-│   │   │       │   ├── controller/
-│   │   │       │   ├── dto/
-│   │   │       │   ├── entity/
-│   │   │       │   ├── repository/
-│   │   │       │   └── service/
-│   │   │       ├── controller/
-│   │   │       ├── dto/
-│   │   │       ├── entity/
-│   │   │       ├── exception/
-│   │   │       ├── repository/
-│   │   │       ├── security/
-│   │   │       │   ├── jwt/
-│   │   │       │   └── oauth2/
-│   │   │       ├── service/
-│   │   │       └── util/
+│   │   │   └── com/
+│   │   │       └── jeevan/
+│   │   │           └── smart_notes_api/
+│   │   │               │
+│   │   │               ├── action/
+│   │   │               │   ├── controller/
+│   │   │               │   ├── dto/
+│   │   │               │   │   ├── request/
+│   │   │               │   │   └── response/
+│   │   │               │   ├── entity/
+│   │   │               │   ├── exception/
+│   │   │               │   ├── mapper/
+│   │   │               │   ├── repository/
+│   │   │               │   └── service/
+│   │   │               │
+│   │   │               ├── ai/
+│   │   │               │   ├── controller/
+│   │   │               │   └── service/
+│   │   │               │
+│   │   │               ├── auth/
+│   │   │               │   ├── controller/
+│   │   │               │   ├── dto/
+│   │   │               │   │   ├── request/
+│   │   │               │   │   └── response/
+│   │   │               │   ├── entity/
+│   │   │               │   ├── mapper/
+│   │   │               │   ├── repository/
+│   │   │               │   └── service/
+│   │   │               │
+│   │   │               ├── common/
+│   │   │               │   ├── exception/
+│   │   │               │   ├── response/
+│   │   │               │   └── util/
+│   │   │               │
+│   │   │               ├── config/
+│   │   │               │
+│   │   │               ├── document/
+│   │   │               │   ├── extractor/
+│   │   │               │   └── service/
+│   │   │               │
+│   │   │               ├── knowledge/
+│   │   │               │   ├── controller/
+│   │   │               │   ├── dto/
+│   │   │               │   │   ├── request/
+│   │   │               │   │   └── response/
+│   │   │               │   ├── entity/
+│   │   │               │   ├── repository/
+│   │   │               │   └── service/
+│   │   │               │
+│   │   │               ├── learning/
+│   │   │               │   ├── flashcard/
+│   │   │               │   │   ├── controller/
+│   │   │               │   │   ├── dto/
+│   │   │               │   │   │   ├── request/
+│   │   │               │   │   │   └── response/
+│   │   │               │   │   ├── entity/
+│   │   │               │   │   ├── repository/
+│   │   │               │   │   └── service/
+│   │   │               │   │
+│   │   │               │   ├── progress/
+│   │   │               │   │   ├── controller/
+│   │   │               │   │   ├── dto/
+│   │   │               │   │   │   ├── request/
+│   │   │               │   │   │   └── response/
+│   │   │               │   │   ├── entity/
+│   │   │               │   │   ├── repository/
+│   │   │               │   │   └── service/
+│   │   │               │   │
+│   │   │               │   └── revision/
+│   │   │               │       ├── controller/
+│   │   │               │       ├── dto/
+│   │   │               │       │   ├── request/
+│   │   │               │       │   └── response/
+│   │   │               │       ├── entity/
+│   │   │               │       ├── repository/
+│   │   │               │       └── service/
+│   │   │               │
+│   │   │               ├── notes/
+│   │   │               │   ├── controller/
+│   │   │               │   ├── dto/
+│   │   │               │   │   ├── request/
+│   │   │               │   │   └── response/
+│   │   │               │   ├── entity/
+│   │   │               │   ├── repository/
+│   │   │               │   └── service/
+│   │   │               │
+│   │   │               ├── quiz/
+│   │   │               │   ├── controller/
+│   │   │               │   ├── dto/
+│   │   │               │   │   ├── request/
+│   │   │               │   │   └── response/
+│   │   │               │   ├── entity/
+│   │   │               │   ├── repository/
+│   │   │               │   └── service/
+│   │   │               │
+│   │   │               ├── search/
+│   │   │               │   ├── controller/
+│   │   │               │   ├── dto/
+│   │   │               │   │   ├── request/
+│   │   │               │   │   └── response/
+│   │   │               │   └── service/
+│   │   │               │
+│   │   │               └── security/
+│   │   │                   ├── jwt/
+│   │   │                   ├── oauth2/
+│   │   │                   └── userdetails/
 │   │   │
 │   │   └── resources/
+│   │       ├── static/
+│   │       ├── templates/
 │   │       └── application.properties
 │   │
 │   └── test/
-│       └── java/
+│       ├── java/
+│       │   └── com/
+│       │       └── jeevan/
+│       │           └── smart_notes_api/
+│       │               ├── action/
+│       │               │   ├── repository/
+│       │               │   └── service/
+│       │               ├── ai/
+│       │               │   └── service/
+│       │               ├── auth/
+│       │               │   ├── repository/
+│       │               │   └── service/
+│       │               ├── knowledge/
+│       │               │   ├── repository/
+│       │               │   └── service/
+│       │               ├── learning/
+│       │               │   ├── flashcard/
+│       │               │   │   ├── repository/
+│       │               │   │   └── service/
+│       │               │   └── revision/
+│       │               │       ├── repository/
+│       │               │       └── service/
+│       │               ├── notes/
+│       │               │   ├── repository/
+│       │               │   └── service/
+│       │               ├── quiz/
+│       │               │   └── service/
+│       │               ├── search/
+│       │               │   └── service/
+│       │               └── security/
+│       │                   ├── jwt/
+│       │                   └── userdetails/
+│       │
+│       └── resources/
 │
-├── Screenshots/
-├── logs/
-├── docker-compose.yml
-├── Dockerfile
 ├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
 ├── mvnw
 ├── mvnw.cmd
 ├── pom.xml
 └── README.md
 ```
 
-> This is a high-level representation. Actual package and file names may vary across feature modules.
+### Main Package Organization
+
+| Package | Responsibility |
+|---|---|
+| `action` | Action-item extraction, review and completion |
+| `ai` | AI title generation and summarization |
+| `auth` | Registration, login, JWT refresh and OAuth exchange |
+| `common` | Shared exceptions, responses and utility classes |
+| `config` | Application and security configuration |
+| `document` | PDF text extraction and document processing |
+| `knowledge` | Knowledge claims and conflict management |
+| `learning` | Flashcards, learning progress and revision scheduling |
+| `notes` | Note creation, retrieval, update and deletion |
+| `quiz` | Quiz-related functionality |
+| `search` | Semantic search and note indexing |
+| `security` | JWT, OAuth2 and user-details security components |
+
+> The structure above reflects the feature-oriented organization identified in the project tree. Individual Java class names are intentionally omitted to keep the documentation focused on package responsibilities. Runtime folders such as `logs/`, `uploads/` and generated build output such as `target/` are not part of the source-code architecture.
 
 ---
 
@@ -531,6 +679,7 @@ The following test classes were identified in the project's testing work:
 - `RefreshTokenServiceTest`
 
 **Testing technologies:**
+
 - JUnit
 - Mockito
 
