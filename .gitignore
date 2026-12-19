@@ -35,3 +35,4 @@ build/
 target/
 uploads/
 *.log
+logs/
