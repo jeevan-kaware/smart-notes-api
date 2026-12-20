@@ -19,19 +19,23 @@ import java.util.*;
 @Service
 public class CustomOAuth2UserService extends DefaultOAuth2UserService {
 
-    private final RestClient restClient = RestClient.builder()
-            .baseUrl("https://api.github.com")
-            .defaultHeader(
-                    HttpHeaders.ACCEPT,
-                    "application/vnd.github+json"
-            )
-            .build();
+    private final RestClient restClient;
+
+    public CustomOAuth2UserService(RestClient.Builder builder) {
+        this.restClient = builder
+                .baseUrl("https://api.github.com")
+                .defaultHeader(
+                        HttpHeaders.ACCEPT,
+                        "application/vnd.github+json"
+                )
+                .build();
+    }
 
     @Override
     public OAuth2User loadUser(OAuth2UserRequest request)
             throws OAuth2AuthenticationException {
 
-        OAuth2User user = super.loadUser(request);
+        OAuth2User user = loadProviderUser(request);
 
         String registrationId = request.getClientRegistration()
                 .getRegistrationId();
@@ -98,6 +102,10 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
                 attributes,
                 "id"
         );
+    }
+
+    protected OAuth2User loadProviderUser(OAuth2UserRequest request) {
+        return super.loadUser(request);
     }
 
     private OAuth2AuthenticationException oauthError(String message) {
