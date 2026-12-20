@@ -2,8 +2,6 @@
 
 <div align="center">
 
-# 📝 Smart Notes API
-
 ### AI-Powered Smart Notes Management REST API
 
 <p align="center">
@@ -14,16 +12,18 @@
   <img src="https://img.shields.io/badge/JWT-Authentication-orange?style=for-the-badge" />
   <img src="https://img.shields.io/badge/OAuth2-Google%20%7C%20GitHub-4285F4?style=for-the-badge" />
   <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql" />
+  <img src="https://img.shields.io/badge/PGVector-Semantic_Search-4169E1?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker" />
   <img src="https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-CI-2088FF?style=for-the-badge&logo=githubactions" />
   <img src="https://img.shields.io/badge/Swagger-OpenAPI-85EA2D?style=for-the-badge&logo=swagger" />
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=36BCF7&center=true&vCenter=true&width=650&lines=Smart+Notes+Management;AI-Powered+Knowledge+Assistant;Secure+Authentication+with+JWT+%26+OAuth2;Intelligent+Search+%26+Revision+System" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=36BCF7&center=true&vCenter=true&width=650&lines=Smart+Notes+Management;AI-Powered+Knowledge+Assistant;Secure+JWT+%26+OAuth2+Authentication;Intelligent+Semantic+Search;AI-Powered+Learning+%26+Revision" alt="Typing SVG" />
 </p>
 
-**A backend platform for creating, organizing, searching, summarizing and revising notes with AI-powered capabilities.**
+**A backend-only REST API for creating, organizing, searching, summarizing and revising notes with AI-powered capabilities.**
 
 [Live API](https://smart-notes-api-production.up.railway.app) •
 [Swagger Documentation](https://smart-notes-api-production.up.railway.app/swagger-ui/index.html#/) •
@@ -35,26 +35,32 @@
 
 ## 📖 Overview
 
-**Smart Notes API** is an AI-powered REST API developed using Java 21 and Spring Boot. It helps users securely manage their personal notes and transform their documents into searchable, organized knowledge.
+**Smart Notes API** is an AI-powered backend application developed using Java 21 and Spring Boot 3.5.14.
 
-The application combines traditional note management with AI-powered capabilities, including:
+It helps users securely manage personal notes and transform documents into searchable, organized knowledge using AI-powered processing.
+
+The application combines traditional note management with intelligent capabilities such as:
 
 - AI-generated note titles and summaries.
-- PDF upload and text extraction.
-- Semantic search using AI embeddings.
+- PDF upload, text extraction and processing.
+- Semantic search using vector embeddings.
 - AI-generated flashcards.
 - Revision scheduling and review tracking.
 - Note version history.
 - Knowledge claim extraction and conflict detection.
 - Action-item extraction and management.
 
-Authentication is supported through traditional email/password login using JWT and OAuth2 login with Google and GitHub.
+The application supports email/password authentication using JWT and social authentication through Google and GitHub OAuth2.
 
-The backend uses PostgreSQL for persistent data storage and provides API documentation through Swagger/OpenAPI.
+PostgreSQL provides persistent data storage, while PGVector supports vector-based semantic search.
+
+The project follows a feature-oriented Spring Boot architecture and includes automated testing, Docker support and GitHub Actions CI.
+
+> **Project type:** Backend-only REST API. No frontend application is included in this repository.
 
 ---
 
-## 🌐 Live Application
+## 🌐 Application Links
 
 | Resource | Link |
 |---|---|
@@ -62,7 +68,7 @@ The backend uses PostgreSQL for persistent data storage and provides API documen
 | Swagger UI | https://smart-notes-api-production.up.railway.app/swagger-ui/index.html#/ |
 | GitHub Repository | https://github.com/jeevan-kaware/smart-notes-api |
 
-> The deployment URLs above are retained from the existing project. Availability of the live service should be checked before use.
+> Live deployment links are retained from the existing project. Service availability should be verified before use.
 
 ---
 
@@ -73,26 +79,25 @@ The backend uses PostgreSQL for persistent data storage and provides API documen
 - User registration.
 - Email and password login.
 - JWT access token authentication.
-- Refresh token generation.
-- Refresh token validation and rotation.
+- Refresh token generation and validation.
+- Refresh token rotation.
 - Secure logout.
 - BCrypt password hashing.
 - Google OAuth2 login.
 - GitHub OAuth2 login.
+- GitHub verified primary email validation.
 - OAuth authorization-code exchange.
-- Protected REST endpoints.
+- Time-limited, hashed and one-time OAuth codes.
+- Protected REST API endpoints.
 
 ### 📝 2. Notes Management
 
-- Create notes.
-- Update notes.
-- Delete notes.
+- Create, update and delete notes.
 - Retrieve notes by ID.
 - Retrieve all notes.
 - Retrieve authenticated user's notes.
 - Search notes by title.
-- Sort notes.
-- Filter notes.
+- Sort and filter notes.
 - Pagination.
 - Latest notes retrieval.
 - PDF upload.
@@ -106,14 +111,15 @@ The backend uses PostgreSQL for persistent data storage and provides API documen
 - PDF title generation.
 - PDF summarization.
 - AI-powered content processing.
-- Embedding generation and testing.
+- Embedding generation and integration.
 
 ### 🔎 4. Semantic Search
 
 - Semantic search API.
-- Search using vector embeddings.
-- Note indexing and reindexing.
+- Vector embedding generation.
 - Meaning-based content retrieval.
+- Note indexing and reindexing.
+- PGVector integration.
 
 ### 🧠 5. AI Flashcards
 
@@ -129,7 +135,7 @@ The backend uses PostgreSQL for persistent data storage and provides API documen
 - Schedule flashcard revisions.
 - Retrieve revision schedules.
 - Retrieve due flashcards.
-- Mark flashcards as completed.
+- Mark revisions as completed.
 - Track flashcard review history.
 - Track learning progress.
 - Identify weak topics.
@@ -180,19 +186,23 @@ The backend uses PostgreSQL for persistent data storage and provides API documen
 | Spring Boot 3.5.14 | Application framework |
 | Spring Web | REST API development |
 | Spring Security | Application security |
-| Spring AI | AI integration |
+| Spring AI 1.0.0 | AI integration |
 | Spring Data JPA | Database operations |
 | Hibernate | ORM |
 | PostgreSQL | Relational database |
+| PGVector | Vector storage and semantic search |
 | JWT | Token-based authentication |
-| OAuth2 Client | Google and GitHub login |
+| OAuth2 Client | Google and GitHub authentication |
 | BCrypt | Password hashing |
 | Maven | Dependency and build management |
 | Swagger / OpenAPI | API documentation |
 | Bean Validation | Request validation |
 | iText PDF | PDF generation |
 | Docker | Containerization |
-| JUnit / Mockito | Unit testing |
+| JUnit | Automated testing |
+| Mockito | Mock-based testing |
+| JaCoCo | Code coverage reporting |
+| GitHub Actions | Continuous Integration |
 
 ---
 
@@ -200,9 +210,11 @@ The backend uses PostgreSQL for persistent data storage and provides API documen
 
 Smart Notes API follows a layered, feature-oriented backend architecture.
 
+### High-Level Architecture
+
 ```mermaid
 flowchart TD
-    A["Frontend / API Client"] --> B["Spring Boot REST API"]
+    A["API Client"] --> B["Spring Boot REST API"]
     B --> C["Controller Layer"]
     C --> D["Service Layer"]
     D --> E["Repository Layer"]
@@ -211,12 +223,15 @@ flowchart TD
     D --> G["Spring AI Integration"]
     G --> H["AI Model Provider"]
 
-    C --> I["Spring Security"]
-    I --> J["JWT Authentication"]
-    I --> K["Google / GitHub OAuth2"]
+    D --> I["PGVector"]
+    I --> J["Semantic Search"]
 
-    D --> L["PDF Processing"]
-    D --> M["Semantic Search & Embeddings"]
+    B --> K["Spring Security"]
+    K --> L["JWT Authentication"]
+    K --> M["Google / GitHub OAuth2"]
+
+    D --> N["PDF Processing"]
+    D --> O["Learning & Knowledge Modules"]
 ```
 
 ### Request Processing Flow
@@ -261,7 +276,7 @@ flowchart TD
     G --> H["Access Protected APIs"]
 ```
 
-### Google & GitHub OAuth2
+### Google & GitHub OAuth2 Authentication
 
 ```mermaid
 flowchart TD
@@ -275,6 +290,15 @@ flowchart TD
     H --> I["Validate and Consume Code"]
     I --> J["Issue JWT Access & Refresh Tokens"]
 ```
+
+### GitHub Email Verification
+
+The GitHub OAuth2 user-processing flow includes additional email validation:
+
+- Retrieves the user's GitHub email information.
+- Requires a verified primary email.
+- Rejects missing, unverified or non-primary email addresses.
+- Uses fallback display-name information when necessary.
 
 ### Authorization Header
 
@@ -291,13 +315,15 @@ Authorization: Bearer YOUR_ACCESS_TOKEN
 | Google | `http://localhost:8080/login/oauth2/code/google` |
 | GitHub | `http://localhost:8080/login/oauth2/code/github` |
 
-Frontend callback:
+Frontend callback integration URL:
 
 ```text
 http://localhost:5173/oauth/callback
 ```
 
-OAuth2 authorization URLs:
+This is an external frontend integration URL, not a frontend application included in this repository.
+
+### OAuth2 Authorization URLs
 
 ```text
 http://localhost:8080/oauth2/authorization/google
@@ -305,19 +331,19 @@ http://localhost:8080/oauth2/authorization/google
 http://localhost:8080/oauth2/authorization/github
 ```
 
-OAuth exchange endpoint:
+### OAuth Code Exchange
 
 ```http
 POST /auth/oauth/exchange
 ```
 
-OAuth temporary codes are stored using PostgreSQL, hashed before persistence, time-limited and designed for one-time consumption.
+OAuth temporary codes are designed for hashed storage, limited validity and one-time consumption before issuing JWT tokens.
 
 ---
 
 ## 📡 REST API Documentation
 
-The following API inventory documents the implemented endpoint routes and their purposes. Refer to Swagger for exact request bodies, response schemas, parameters and status codes.
+The following API inventory summarizes the endpoint routes documented for the application. Refer to Swagger/OpenAPI for the exact request bodies, response schemas, parameters and status codes.
 
 ### 🔐 Authentication APIs
 
@@ -429,9 +455,9 @@ The following API inventory documents the implemented endpoint routes and their 
 
 ---
 
-## 🗄️ Database
+## 🗄️ Database Architecture
 
-The application uses PostgreSQL for persistent data storage.
+The application uses PostgreSQL for persistent data storage and PGVector for vector-based search capabilities.
 
 Core data areas include:
 
@@ -443,10 +469,11 @@ Core data areas include:
 - Note versions.
 - Knowledge claims and conflicts.
 - Action items.
+- Vector embeddings.
 
 ### Entity Relationship Overview
 
-The following diagram illustrates the main conceptual relationships. It is not a substitute for the actual database schema.
+The following diagram represents the conceptual data relationships:
 
 ```mermaid
 erDiagram
@@ -462,13 +489,13 @@ erDiagram
     FLASHCARDS ||--o{ REVISION_SCHEDULES : schedules
 ```
 
-> The exact entity names, foreign keys and cardinalities should be verified against the current JPA entities and database migrations.
+> This is a conceptual overview, not a substitute for the actual JPA entity relationships or database schema.
 
 ---
 
 ## 📂 Project Structure
 
-The project follows a layered and feature-oriented backend architecture. Each feature module keeps its related controllers, DTOs, entities, repositories and services together.
+The project follows a layered and feature-oriented backend architecture. Related controllers, DTOs, entities, repositories and services are organized by feature.
 
 ```text
 smart-notes-api/
@@ -489,103 +516,19 @@ smart-notes-api/
 │   │   │           └── smart_notes_api/
 │   │   │               │
 │   │   │               ├── action/
-│   │   │               │   ├── controller/
-│   │   │               │   ├── dto/
-│   │   │               │   │   ├── request/
-│   │   │               │   │   └── response/
-│   │   │               │   ├── entity/
-│   │   │               │   ├── exception/
-│   │   │               │   ├── mapper/
-│   │   │               │   ├── repository/
-│   │   │               │   └── service/
-│   │   │               │
 │   │   │               ├── ai/
-│   │   │               │   ├── controller/
-│   │   │               │   └── service/
-│   │   │               │
 │   │   │               ├── auth/
-│   │   │               │   ├── controller/
-│   │   │               │   ├── dto/
-│   │   │               │   │   ├── request/
-│   │   │               │   │   └── response/
-│   │   │               │   ├── entity/
-│   │   │               │   ├── mapper/
-│   │   │               │   ├── repository/
-│   │   │               │   └── service/
-│   │   │               │
 │   │   │               ├── common/
-│   │   │               │   ├── exception/
-│   │   │               │   ├── response/
-│   │   │               │   └── util/
-│   │   │               │
 │   │   │               ├── config/
-│   │   │               │
 │   │   │               ├── document/
-│   │   │               │   ├── extractor/
-│   │   │               │   └── service/
-│   │   │               │
 │   │   │               ├── knowledge/
-│   │   │               │   ├── controller/
-│   │   │               │   ├── dto/
-│   │   │               │   │   ├── request/
-│   │   │               │   │   └── response/
-│   │   │               │   ├── entity/
-│   │   │               │   ├── repository/
-│   │   │               │   └── service/
-│   │   │               │
 │   │   │               ├── learning/
 │   │   │               │   ├── flashcard/
-│   │   │               │   │   ├── controller/
-│   │   │               │   │   ├── dto/
-│   │   │               │   │   │   ├── request/
-│   │   │               │   │   │   └── response/
-│   │   │               │   │   ├── entity/
-│   │   │               │   │   ├── repository/
-│   │   │               │   │   └── service/
-│   │   │               │   │
 │   │   │               │   ├── progress/
-│   │   │               │   │   ├── controller/
-│   │   │               │   │   ├── dto/
-│   │   │               │   │   │   ├── request/
-│   │   │               │   │   │   └── response/
-│   │   │               │   │   ├── entity/
-│   │   │               │   │   ├── repository/
-│   │   │               │   │   └── service/
-│   │   │               │   │
 │   │   │               │   └── revision/
-│   │   │               │       ├── controller/
-│   │   │               │       ├── dto/
-│   │   │               │       │   ├── request/
-│   │   │               │       │   └── response/
-│   │   │               │       ├── entity/
-│   │   │               │       ├── repository/
-│   │   │               │       └── service/
-│   │   │               │
 │   │   │               ├── notes/
-│   │   │               │   ├── controller/
-│   │   │               │   ├── dto/
-│   │   │               │   │   ├── request/
-│   │   │               │   │   └── response/
-│   │   │               │   ├── entity/
-│   │   │               │   ├── repository/
-│   │   │               │   └── service/
-│   │   │               │
 │   │   │               ├── quiz/
-│   │   │               │   ├── controller/
-│   │   │               │   ├── dto/
-│   │   │               │   │   ├── request/
-│   │   │               │   │   └── response/
-│   │   │               │   ├── entity/
-│   │   │               │   ├── repository/
-│   │   │               │   └── service/
-│   │   │               │
 │   │   │               ├── search/
-│   │   │               │   ├── controller/
-│   │   │               │   ├── dto/
-│   │   │               │   │   ├── request/
-│   │   │               │   │   └── response/
-│   │   │               │   └── service/
-│   │   │               │
 │   │   │               └── security/
 │   │   │                   ├── jwt/
 │   │   │                   ├── oauth2/
@@ -601,34 +544,6 @@ smart-notes-api/
 │       │   └── com/
 │       │       └── jeevan/
 │       │           └── smart_notes_api/
-│       │               ├── action/
-│       │               │   ├── repository/
-│       │               │   └── service/
-│       │               ├── ai/
-│       │               │   └── service/
-│       │               ├── auth/
-│       │               │   ├── repository/
-│       │               │   └── service/
-│       │               ├── knowledge/
-│       │               │   ├── repository/
-│       │               │   └── service/
-│       │               ├── learning/
-│       │               │   ├── flashcard/
-│       │               │   │   ├── repository/
-│       │               │   │   └── service/
-│       │               │   └── revision/
-│       │               │       ├── repository/
-│       │               │       └── service/
-│       │               ├── notes/
-│       │               │   ├── repository/
-│       │               │   └── service/
-│       │               ├── quiz/
-│       │               │   └── service/
-│       │               ├── search/
-│       │               │   └── service/
-│       │               └── security/
-│       │                   ├── jwt/
-│       │                   └── userdetails/
 │       │
 │       └── resources/
 │
@@ -641,113 +556,146 @@ smart-notes-api/
 └── README.md
 ```
 
-### Main Package Organization
+### Main Package Responsibilities
 
 | Package | Responsibility |
 |---|---|
 | `action` | Action-item extraction, review and completion |
 | `ai` | AI title generation and summarization |
 | `auth` | Registration, login, JWT refresh and OAuth exchange |
-| `common` | Shared exceptions, responses and utility classes |
-| `config` | Application and security configuration |
-| `document` | PDF text extraction and document processing |
+| `common` | Shared exceptions, responses and utilities |
+| `config` | Application configuration |
+| `document` | PDF extraction and document processing |
 | `knowledge` | Knowledge claims and conflict management |
-| `learning` | Flashcards, learning progress and revision scheduling |
+| `learning` | Flashcards, progress and revision scheduling |
 | `notes` | Note creation, retrieval, update and deletion |
 | `quiz` | Quiz-related functionality |
-| `search` | Semantic search and note indexing |
-| `security` | JWT, OAuth2 and user-details security components |
+| `search` | Semantic search and indexing |
+| `security` | JWT, OAuth2 and user-details security |
 
-> The structure above reflects the feature-oriented organization identified in the project tree. Individual Java class names are intentionally omitted to keep the documentation focused on package responsibilities. Runtime folders such as `logs/`, `uploads/` and generated build output such as `target/` are not part of the source-code architecture.
+> The package tree is a high-level overview. Consult the source directory for the exact current class and subpackage structure.
 
 ---
 
-## 🧪 Testing
+## 🧪 Testing & Quality Assurance
 
-Testing has been carried out at unit-test and API-testing levels during development.
+Automated testing has been performed using JUnit and Mockito.
 
-### Unit Testing
+### Local Verification Results
 
-The following test classes were identified in the project's testing work:
+The latest recorded full Maven verification completed successfully:
 
-- `FlashcardReviewServiceTest`
-- `RevisionScheduleServiceTest`
-- `FlashcardGenerationServiceTest`
-- `AiServiceTest`
-- `EmbeddingServiceTest`
-- `VectorStoreServiceTest`
-- `RefreshTokenServiceTest`
+```text
+Command:
+.\mvnw "-Duser.timezone=UTC" clean verify
 
-**Testing technologies:**
+Tests run: 395
+Failures: 0
+Errors: 0
+Skipped: 0
 
-- JUnit
-- Mockito
+BUILD SUCCESS
+```
+
+The verification included:
+
+- Automated test execution.
+- Maven build verification.
+- JAR packaging.
+- JaCoCo report generation.
+
+### OAuth2 Test Coverage
+
+Additional OAuth2-focused test classes include:
+
+- `CustomOAuth2UserServiceTest`
+- `OAuth2AuthenticationFailureHandlerTest`
+- `OAuth2AuthenticationSuccessHandlerTest`
+- `OAuthCodeServiceTest`
+
+The GitHub OAuth2 user-service tests cover verified primary email validation, rejected email cases, provider API exception handling and display-name fallback behavior.
 
 ### API Testing
 
-API testing and endpoint verification have been performed using:
+API testing was performed during development using:
 
 - Swagger UI / OpenAPI.
 - Postman.
 - Browser-based Swagger testing.
 
-### Areas Covered During API Testing
+Testing workflows included authentication, JWT, refresh tokens, logout, notes CRUD, AI endpoints and PDF workflows.
 
-- User registration and login.
-- JWT authentication.
-- Refresh token flow.
-- Logout.
-- Notes CRUD operations.
-- AI title and summary endpoints.
-- PDF upload and download workflows.
-- Google and GitHub OAuth2 login flow.
-- Additional AI and knowledge-management endpoints.
+### Continuous Integration — GitHub Actions
 
-> This README does not claim a specific test coverage percentage or that every endpoint has passed an automated integration test. Run the current test suite to verify the latest code.
+The GitHub Actions CI workflow completed successfully:
 
-### Run Tests
+| Item | Result |
+|---|---|
+| Workflow | NotePilot AI CI |
+| Successful run | #8 |
+| Branch | `main` |
+| Commit | `8541b73` |
+| Status | Success |
 
-Windows:
+> Test results and CI status above refer to the recorded verification run. They are not a claim that every endpoint has automated integration-test coverage.
 
-```cmd
-mvnw.cmd test
+### Run Tests Locally
+
+Windows PowerShell:
+
+```powershell
+.\mvnw "-Duser.timezone=UTC" test
 ```
 
-Or, using Maven:
+Full verification:
 
-```cmd
-mvn test
+```powershell
+.\mvnw "-Duser.timezone=UTC" clean verify
 ```
 
 ---
 
 ## 🐳 Docker Support
 
-The backend includes Docker Compose support for containerized execution.
+The project includes Docker and Docker Compose configuration for containerized execution.
 
-Rebuild and start the application:
+### Build and Start
 
-```cmd
+```powershell
+docker compose up -d --build
+```
+
+### Rebuild and Recreate
+
+```powershell
 docker compose up -d --build --force-recreate
 ```
 
-Check running containers:
+### Check Containers
 
-```cmd
+```powershell
 docker compose ps
 ```
 
-View application logs:
+### View Logs
 
-```cmd
+```powershell
 docker compose logs --tail=200
 ```
 
-Stop containers:
+### Follow Logs
 
-```cmd
+```powershell
+docker compose logs -f
+```
+
+### Stop Containers
+
+```powershell
 docker compose down
 ```
+
+> Docker execution depends on the environment variables and services configured in the project's Docker Compose file.
 
 ---
 
@@ -769,15 +717,15 @@ Install the following:
 
 - Java 21.
 - Maven (optional when using Maven Wrapper).
-- PostgreSQL.
+- PostgreSQL with PGVector support.
 - Git.
 - Docker Desktop (for containerized execution).
 
 ### 3. Configure Environment Variables
 
-Configure the database, JWT, AI provider and OAuth credentials through environment variables or your local environment configuration.
+Configure database, JWT, AI provider and OAuth credentials through your local environment configuration.
 
-Example configuration:
+Example property references:
 
 ```properties
 spring.datasource.url=${DB_URL}
@@ -797,25 +745,25 @@ spring.security.oauth2.client.registration.github.client-id=${GITHUB_CLIENT_ID}
 spring.security.oauth2.client.registration.github.client-secret=${GITHUB_CLIENT_SECRET}
 ```
 
-> Property names and configuration should be matched with the current `application.properties` file. Never commit real API keys, passwords, JWT secrets or OAuth client secrets to GitHub.
+> These are illustrative configuration references. Match property names with the current `application.properties` and environment configuration. Never commit actual API keys, passwords, JWT secrets, OAuth credentials or database credentials.
 
 ### 4. Run with Maven
 
-Windows CMD:
+Windows PowerShell:
 
-```cmd
-mvnw.cmd spring-boot:run
+```powershell
+.\mvnw spring-boot:run
 ```
 
-Or:
+Or, using installed Maven:
 
-```cmd
+```powershell
 mvn spring-boot:run
 ```
 
 ### 5. Run with Docker Compose
 
-```cmd
+```powershell
 docker compose up -d --build
 ```
 
@@ -855,7 +803,7 @@ flowchart TD
 flowchart TD
     A["User Search Query"] --> B["Semantic Search API"]
     B --> C["Generate Query Embedding"]
-    C --> D["Vector Search"]
+    C --> D["PGVector Search"]
     D --> E["Retrieve Relevant Content"]
     E --> F["Return Search Results"]
 ```
@@ -864,106 +812,117 @@ flowchart TD
 
 ## 📸 Screenshots
 
-The following screenshots are retained from the existing project documentation.
+The following screenshots demonstrate the API documentation, authentication, notes management, AI processing, database operations and project verification.
 
-### Swagger Home
+### 1. Swagger API Documentation
 
 ![Swagger Home](Screenshots/01-swagger-home.png)
 
-### User Registration
+### 2. User Registration
 
 ![Register](Screenshots/02-register-success.png)
 
-### Login & JWT Token
+### 3. Login & JWT Authentication
 
 ![Login](Screenshots/03-login-jwt-token.png)
 
-### JWT Authorization
+### 4. JWT Authorization
 
 ![Authorize](Screenshots/04-jwt-authorize.png)
 
-### Create Note
+### 5. Create Note
 
 ![Create Note](Screenshots/05-create-note.png)
 
-### Get All Notes
+### 6. Get All Notes
 
 ![Get All Notes](Screenshots/06-get-all-notes.png)
 
-### Update Note
+### 7. Update Note
 
 ![Update Note](Screenshots/07-update-note.png)
 
-### Search Notes
+### 8. Search Notes
 
 ![Search Notes](Screenshots/08-search-note.png)
 
-### Pagination
+### 9. Pagination & Sorting
 
 ![Pagination](Screenshots/09-pagination-sort.png)
 
-### Download Note as PDF
+### 10. Download Note as PDF
 
 ![Download PDF](Screenshots/10-download-pdf.png)
 
-### Sort Notes
+### 11. Sort Notes
 
 ![Sort Notes](Screenshots/11-sort-notes.png)
 
-### AI Title Generation
+### 12. AI Title Generation
 
 ![AI Title](Screenshots/12-ai-title-generation.png)
 
-### AI Custom Prompt Summary
+### 13. AI Custom Prompt Summary
 
 ![Custom Prompt](Screenshots/13-ai-custom-prompt-summary.png)
 
-### Upload PDF
+### 14. PDF Upload
 
 ![Upload PDF](Screenshots/14-ai-pdf-upload.png)
 
-### AI PDF Summary
+### 15. AI PDF Summary
 
 ![PDF Summary](Screenshots/15-ai-pdf-summary-response.png)
 
-### AI PDF Title Generation
+### 16. AI PDF Title Generation
 
 ![PDF Title](Screenshots/16-ai-pdf-title-generation.png)
 
-### Refresh Token
+### 17. Refresh Token
 
 ![Refresh Token](Screenshots/17-refresh-token.png)
 
-### Logout
+### 18. Logout
 
 ![Logout](Screenshots/18-logout.png)
 
-### PostgreSQL Database
+### 19. PostgreSQL Database
 
 ![Database](Screenshots/19-postgresql-data.png)
+
+### 20. GitHub Actions CI
+
+![GitHub Actions CI](Screenshots/20-github-actions-ci.png)
+
+### 21. Maven Test Results
+
+![Maven Test Results](Screenshots/21-maven-test-results.png)
+
+> Ensure all referenced image files exist in the `Screenshots/` directory. Sensitive information such as tokens, passwords, OAuth codes, API keys and database credentials should be hidden in shared screenshots.
 
 ---
 
 ## 🎯 Key Highlights
 
-- Layered Spring Boot architecture.
-- REST API development with Java 21.
-- JWT-based authentication.
-- Google and GitHub OAuth2 integration.
-- Refresh token management.
+- Java 21 and Spring Boot REST API development.
+- Layered, feature-oriented backend architecture.
+- JWT-based authentication and refresh-token rotation.
+- Google and GitHub OAuth2 authentication.
+- GitHub verified primary email validation.
+- OAuth authorization-code exchange.
 - AI-powered title and summary generation.
 - PDF text extraction and processing.
-- Semantic search and embeddings.
+- Semantic search using embeddings and PGVector.
 - AI-generated flashcards.
-- Revision scheduling and progress tracking.
+- Revision scheduling and learning progress tracking.
 - Note version history.
-- Knowledge claim extraction.
-- Knowledge conflict detection.
+- Knowledge claim extraction and conflict detection.
 - Action-item extraction and management.
 - PostgreSQL persistence.
 - Swagger/OpenAPI documentation.
 - Docker Compose support.
-- JUnit and Mockito unit testing.
+- JUnit and Mockito automated testing.
+- GitHub Actions continuous integration.
 
 ---
 
@@ -971,8 +930,8 @@ The following screenshots are retained from the existing project documentation.
 
 Potential areas for further development:
 
-- Advanced integration and end-to-end testing.
-- Automated CI/CD pipeline.
+- More integration and end-to-end tests.
+- Automated deployment pipeline after CI.
 - Redis caching.
 - Email verification.
 - Password reset workflow.
@@ -998,11 +957,12 @@ Working on Smart Notes API provided practical experience in:
 - AI prompt engineering.
 - PostgreSQL and Spring Data JPA.
 - Hibernate ORM.
-- Semantic search and embeddings.
+- PGVector and semantic search.
 - PDF processing and file uploads.
 - Swagger/OpenAPI documentation.
 - JUnit and Mockito testing.
 - Docker and containerized backend execution.
+- GitHub Actions CI.
 - Layered architecture and backend development practices.
 
 ---
@@ -1036,4 +996,4 @@ Your support motivates me to keep learning and building better software.
 
 **Thank you for visiting Smart Notes API!**
 
-</div>
+</div>git add README.md Screenshots/
